@@ -3,11 +3,11 @@ import ProductCard from '../components/ProductCard';
 import { products, categories } from '../data/produits';
 import { trierProduits } from '../utils';
 
-const PRIX_MAX = 13000;
+const PRIX_MAX = 20000;
 
 function Catalogue(props) {
   const [prixMax, setPrixMax] = useState(PRIX_MAX);
-  const [enStockSeulement, setEnStockSeulement] = useState(true);
+  const [enStockSeulement, setEnStockSeulement] = useState(false);
   const [tri, setTri] = useState('popularite');
   const [filtresOuverts, setFiltresOuverts] = useState(false);
 

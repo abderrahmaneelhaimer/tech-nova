@@ -1,7 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom';
+import panierVide from '../assets/panier-vide.png';
+import panierPlein from '../assets/panier-plein.png';
 
 function Header(props) {
   const navigate = useNavigate();
+  const vide = !props.nombre || props.nombre === 0;
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -30,8 +33,19 @@ function Header(props) {
             Rechercher
           </button>
         </form>
-        <Link to="/panier" className="lien-panier">
-          Panier ({props.nombre})
+        <Link
+          to="/panier"
+          className="lien-panier"
+          aria-label={vide ? 'Panier vide' : `Panier, ${props.nombre} article(s)`}
+        >
+          <img
+            src={vide ? panierVide : panierPlein}
+            alt=""
+            className="icone-panier"
+          />
+          <span className={vide ? 'compteur-panier vide' : 'compteur-panier'}>
+            {props.nombre || 0}
+          </span>
         </Link>
       </div>
     </header>

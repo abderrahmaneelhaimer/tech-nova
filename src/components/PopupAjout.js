@@ -1,17 +1,29 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { formatPrix } from '../utils';
 
 function PopupAjout(props) {
   const navigate = useNavigate();
   const popup = props.popup;
+  const onFermer = props.onFermer;
+
+  useEffect(() => {
+    function surTouche(event) {
+      if (event.key === 'Escape') {
+        onFermer();
+      }
+    }
+    document.addEventListener('keydown', surTouche);
+    return () => document.removeEventListener('keydown', surTouche);
+  }, [onFermer]);
 
   function voirPanier() {
-    props.onFermer();
+    onFermer();
     navigate('/panier');
   }
 
   return (
-    <div className="fond-popup" onClick={props.onFermer}>
+    <div className="fond-popup" onClick={onFermer}>
       <div
         className="popup"
         role="dialog"
@@ -26,7 +38,7 @@ function PopupAjout(props) {
         <button className="btn btn-principal btn-bloc" onClick={voirPanier}>
           Voir le panier
         </button>
-        <button className="btn-lien" onClick={props.onFermer}>
+        <button className="btn-lien" onClick={onFermer}>
           Continuer mes achats
         </button>
       </div>
